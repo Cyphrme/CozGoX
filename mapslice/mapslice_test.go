@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/cyphrme/coze"
+	"github.com/cyphrme/coz"
 )
 
 var GoldenMapSLice = MapSlice{
@@ -15,7 +15,7 @@ var GoldenMapSLice = MapSlice{
 }
 
 func ExampleMapSlice_marshal() {
-	b, err := coze.Marshal(GoldenMapSLice)
+	b, err := coz.Marshal(GoldenMapSLice)
 	if err != nil {
 		panic(err)
 	}
@@ -58,7 +58,7 @@ func TestMapSlice_Marshal_chan(t *testing.T) {
 		MapItem{Key: "abc", Value: make(chan int)},
 	}
 
-	e := "json: error calling MarshalJSON for type coze.MapSlice: json: unsupported type: chan int"
+	e := "json: error calling MarshalJSON for type mapslice.MapSlice: json: unsupported type: chan int"
 	_, err := json.Marshal(ms)
 	if err != nil && e != err.Error() {
 		t.Fatalf("expected: %s\ngot: %v", e, err)

@@ -390,7 +390,7 @@ func ExampleIsNormalUnchained() {
 func ExampleIsNormalNeedOption() {
 	standard := `{
 		"alg": "ES256",
-		"iat": 1647357960,
+		"now": 1647357960,
 		"tmb": "L0SS81e5QKSUSu-17LTQsvwKpUhBxe6ZZIEnSRV73o8",
 		"typ": "cyphr.me/user/profile/update",
 		`
@@ -402,7 +402,7 @@ func ExampleIsNormalNeedOption() {
 	"first_name": "Dev Test",
 	"last_name": "1"
  }`
-	need := Need{"alg", "iat", "tmb", "typ", "id"}
+	need := Need{"alg", "now", "tmb", "typ", "id"}
 	option := Option{"display_name", "first_name", "last_name", "email", "address_1", "address_2", "phone_1", "phone_2", "city", "state", "zip", "country"}
 	v, _ = IsNormalNeedOption([]byte(standard+required+optional), need, option)
 	fmt.Println(v)

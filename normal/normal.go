@@ -25,7 +25,7 @@
 //
 // A nil normal is valid and matches all payloads.
 //
-// Repeated field names are allowed among normals and normal chains, but Coze
+// Repeated field names are allowed among normals and normal chains, but Coz
 // itself prohibits duplicates.
 //
 // # Normal Chaining
@@ -126,9 +126,9 @@ func (n Extra) Normal() []Normal {
 	return n
 }
 
-// Standard is the standard coze.pay fields. Custom fields may be appended after
+// Standard is the standard coz.pay fields. Custom fields may be appended after
 // standard. e.g. `normID := append(standard, "id")`.
-var Standard = []Normal{"alg", "iat", "tmb", "typ"}
+var Standard = []Normal{"alg", "now", "tmb", "typ"}
 
 // Type returns the type for a given Normaler including a case for []Normal.
 func Type(norm Normaler) string {
@@ -162,7 +162,7 @@ func Merge[T ~[]Normal](norms ...T) any {
 	return n
 }
 
-// IsNormal checks if a Coze is normalized according to the given normal chain.
+// IsNormal checks if a Coz is normalized according to the given normal chain.
 // Normals are interpreted as a chain that progress a record pointer based on
 // normal rules.  See notes on Normal.  Parameters may be nil.
 func IsNormal(pay json.RawMessage, norm ...Normaler) (bool, error) {

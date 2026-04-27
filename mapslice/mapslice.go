@@ -1,4 +1,4 @@
-// Mapslice was deprecated in favor of orderedmap which is now in Go Coze.
+// Mapslice was deprecated in favor of orderedmap which is now in Go Coz.
 package mapslice
 
 import (
@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/cyphrme/coze"
+	"github.com/cyphrme/coz"
 )
 
 // MapSlice sets a given order for map items.  Go maps have an
@@ -16,7 +16,7 @@ import (
 // `encoding/json` has no way to preserve the order of map keys.
 // See https://github.com/golang/go/issues/27179
 //
-// This implementation of MapSlice is designed for JSON/Coze. Key is now type
+// This implementation of MapSlice is designed for JSON/Coz. Key is now type
 // string (instead of type any), and has extra methods, "Keys()",
 // "KeyStrings()", "Values()".
 //
@@ -70,14 +70,14 @@ func (ms MapSlice) MarshalJSON() ([]byte, error) {
 	buf := &bytes.Buffer{}
 	buf.Write([]byte{'{'}) // Write err is always nil.
 	for i, mi := range ms {
-		k, err := coze.Marshal(&mi.Key)
+		k, err := coz.Marshal(&mi.Key)
 		if err != nil {
 			return nil, err
 		}
 		buf.Write(k)
 		buf.Write([]byte{':'})
 
-		v, err := coze.Marshal(&mi.Value)
+		v, err := coz.Marshal(&mi.Value)
 		if err != nil {
 			return nil, err
 		}

@@ -1,6 +1,6 @@
 # Normal
 
-Normal is design to make normalizing fields in a Coze payload easy.
+Normal is designed to make normalizing fields in a Coz payload easy.
 
 A normal is an arrays of fields specifying the normalization of a
 payload. Normals may be chained to represent various combinations of
@@ -34,10 +34,10 @@ The optional fields as a Normal would is the following:
 Option{"display_name", "first_name", "last_name", "email", "address_1", "address_2", "phone_1", "phone_2", "city", "state", "zip", "country"}
 ```
 
-Since the application uses Coze to sign messages, the application decides to require the standard Coze fields ("alg", "iat", "tmb", "typ")
+Since the application uses Coz to sign messages, the application decides to require the standard Coz fields ("alg", "now", "tmb", "typ")
 
 ``` Go
-Need{"alg", "iat", "tmb", "typ"}
+Need{"alg", "now", "tmb", "typ"}
 ```
 
 
@@ -47,7 +47,7 @@ option.  The full Normal chain becomes:
 
 ``` Go
 [
-Need{"id", "alg", "iat", "tmb", "typ"},
+Need{"id", "alg", "now", "tmb", "typ"},
 Option{"display_name", "first_name", "last_name", "email", "address_1", "address_2", "phone_1", "phone_2", "city", "state", "zip", "country"}
 ]
 ```
@@ -58,7 +58,7 @@ to be a normal payload:
 ``` JSON
 {
 	"alg": "ES256",
-	"iat": 1647357960,
+	"now": 1647357960,
 	"tmb": "L0SS81e5QKSUSu-17LTQsvwKpUhBxe6ZZIEnSRV73o8",
 	"typ": "cyphr.me/user/profile/update",
 	"id": "L0SS81e5QKSUSu-17LTQsvwKpUhBxe6ZZIEnSRV73o8",
@@ -77,7 +77,7 @@ required 'id' field.
 ``` JSON
 {
 	"alg": "ES256",
-	"iat": 1647357960,
+	"now": 1647357960,
 	"tmb": "L0SS81e5QKSUSu-17LTQsvwKpUhBxe6ZZIEnSRV73o8",
 	"typ": "cyphr.me/user/profile/update",
 	"city": "Pueblo",
@@ -98,11 +98,11 @@ Pairing verification and normal allows for better and potentially more
 optimized validation of incoming payloads.
 
 
-# How does Normal relate to Coze?
+# How does Normal relate to Coz?
 
-We consider Normal to be apart of Coze Standard and not Coze core.
+We consider Normal to be apart of Coz Standard and not Coz core.
 
 
-1. Coze Core
-2. Coze Standard
-3. Coze Experimental
+1. Coz Core
+2. Coz Standard
+3. Coz Experimental

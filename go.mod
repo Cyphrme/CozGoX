@@ -1,21 +1,16 @@
-module github.com/cyphrme/coze_go_x
+module github.com/cyphrme/coz_go_x
 
-go 1.19
+go 1.24.0
 
-
-// Go work/go mod/go has a bug: https://github.com/golang/go/issues/54264
-// Fix this once they fix go workspace
-replace (
-	github.com/cyphrme/coze => ../coze
-)
-
+replace github.com/cyphrme/coz => ../Coz
 
 require (
-	github.com/cyphrme/coze v0.0.3
+	github.com/cyphrme/coz v1.0.0
+	github.com/cyphrme/orderedmap v0.0.0-20230713221058-bfbbbe4c3756
 	golang.org/x/exp v0.0.0-20230321023759-10a507213a29
 )
 
 require (
-	golang.org/x/crypto v0.0.0-20220829220503-c86fa9a7ed90 // indirect
-	golang.org/x/sys v0.1.0 // indirect
+	golang.org/x/crypto v0.46.0 // indirect
+	golang.org/x/sys v0.39.0 // indirect
 )
