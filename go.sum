@@ -1,3 +1,5 @@
+github.com/cyphrme/coz v1.0.0 h1:m6IQ3h/s7sch2lhMPTfCLy2DD63U+yJfivjJ3Ba4fio=
+github.com/cyphrme/coz v1.0.0/go.mod h1:8IKpXO/Be20+IycrRTBTgHlYgV+RsGAxupBxwIf7ads=
 github.com/cyphrme/orderedmap v0.0.0-20230713221058-bfbbbe4c3756 h1:yzLM5rrE4Mxw9Ru1JgsXRxz2sl8wjz2lXCKuFmenk90=
 github.com/cyphrme/orderedmap v0.0.0-20230713221058-bfbbbe4c3756/go.mod h1:1iRHIMLua2rX2j8c6uxAb6NoCaYgVG6KkoJTyJHx++Y=
 golang.org/x/crypto v0.46.0 h1:cKRW/pmt1pKAfetfu+RCEvjvZkA9RimPbh7bhFjGVBU=

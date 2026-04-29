@@ -2,8 +2,6 @@ module github.com/cyphrme/cozgox
 
 go 1.24.0
 
-replace github.com/cyphrme/coz => ../Coz
-
 require (
 	github.com/cyphrme/coz v1.0.0
 	github.com/cyphrme/orderedmap v0.0.0-20230713221058-bfbbbe4c3756
