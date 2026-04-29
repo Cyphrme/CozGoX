@@ -1,4 +1,4 @@
-module github.com/cyphrme/coz_go_x
+module github.com/cyphrme/cozgox
 
 go 1.24.0
 

@@ -1,4 +1,4 @@
-module github.com/cyphrme/coze_go_x/login
+module github.com/cyphrme/cozgox/login
 
 go 1.25.5
 
