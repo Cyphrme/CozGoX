@@ -20,7 +20,7 @@ func ExampleNewKey() {
 	fmt.Printf("Tmb length: %d\n", len(key.Tmb))
 	// Output:
 	// Alg: ES256
-	// Tmb length: 43
+	// Tmb length: 32
 }
 
 // ExampleGenerateLoginRequest shows a full round-trip without challenge.
@@ -38,10 +38,8 @@ func ExampleGenerateLoginRequest() {
 		fmt.Println("Verification failed:", err)
 		return
 	}
-	fmt.Println("UserID (tmb):", userID)
-	fmt.Println("Matches client key tmb:", userID == string(clientKey.Tmb))
+	fmt.Println("Matches client key tmb:", userID == clientKey.Tmb.String())
 	// Output:
-	// UserID (tmb): [some 43-char base64 tmb]
 	// Matches client key tmb: true
 }
 
@@ -63,7 +61,7 @@ func TestLoginFlow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if userID != string(clientKey.Tmb) {
+	if userID != clientKey.Tmb.String() {
 		t.Errorf("expected userID %q, got %q", string(clientKey.Tmb), userID)
 	}
 
@@ -102,6 +100,9 @@ func TestWithChallenge(t *testing.T) {
 	}
 
 	var chall ChallengePay
+	// Pay.UnmarshalJSON only fills custom fields into a preset Struct.
+	challFields := new(challengeFields)
+	chall.Struct = challFields
 	if err := json.Unmarshal(challCoz.Pay, &chall); err != nil {
 		t.Fatal(err)
 	}
@@ -111,14 +112,14 @@ func TestWithChallenge(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reqCoz, err := GenerateLoginRequest(clientKey, "cyphr.me/user/login/request/create", chall.Nonce, false)
+	reqCoz, err := GenerateLoginRequest(clientKey, "cyphr.me/user/login/request/create", challFields.Nonce, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	cfg := DefaultConfig(func(tmb coz.B64) (*coz.Key, error) { return clientKey, nil })
 
-	_, err = VerifyLoginRequest(reqCoz, cfg, chall.Nonce)
+	_, err = VerifyLoginRequest(reqCoz, cfg, challFields.Nonce)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +143,16 @@ func TestInvalidTimestamp(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	reqCoz.Parsed.Now = coz.Timestamp(time.Now().Unix() - 600) // Old
+	// Rewrite pay.now to an old time and re-sign; SignPayRaw keeps the given now.
+	var oldPay LoginRequestPay
+	if err = json.Unmarshal(reqCoz.Pay, &oldPay); err != nil {
+		t.Fatal(err)
+	}
+	oldPay.Now = coz.Timestamp(time.Now().Unix() - 600) // Old
+	reqCoz, err = clientKey.SignPayRaw(&oldPay.Pay)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	cfg := DefaultConfig(func(tmb coz.B64) (*coz.Key, error) { return clientKey, nil })
 

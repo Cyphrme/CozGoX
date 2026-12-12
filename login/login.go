@@ -27,6 +27,22 @@ type Config struct {
 	IsRevoked  func(key *coz.Key) bool             // Optional revocation check (defaults to key.IsRevoked()).
 }
 
+// loginRequestFields holds the custom fields of a login request pay.
+type loginRequestFields struct {
+	Challenge string `json:"challenge,omitempty"` // Optional nonce.
+}
+
+// bearerTokenFields holds the custom fields of a bearer token pay.
+type bearerTokenFields struct {
+	UserID string         `json:"user_id"`          // Authenticated identity.
+	Claims map[string]any `json:"claims,omitempty"` // Session claims.
+}
+
+// challengeFields holds the custom fields of a challenge pay.
+type challengeFields struct {
+	Nonce string `json:"nonce"`
+}
+
 // ChallengePay for server challenges.
 type ChallengePay struct {
 	coz.Pay
@@ -64,6 +80,8 @@ func GenerateLoginRequest(clientKey *coz.Key, typ string, challenge string, firs
 		},
 		Challenge: challenge,
 	}
+	// SignPay signs only coz.Pay, so promote the custom fields into pay via Struct.
+	pay.Struct = loginRequestFields{challenge}
 	cozObj, err := clientKey.SignPay(&pay.Pay)
 	if err != nil {
 		return nil, err
@@ -112,13 +130,16 @@ func VerifyLoginRequest(cz *coz.Coz, cfg *Config, challengeExpected string) (use
 	}
 	// Challenge check.
 	var reqPay LoginRequestPay
+	// Pay.UnmarshalJSON only fills custom fields into a preset Struct.
+	reqFields := new(loginRequestFields)
+	reqPay.Struct = reqFields
 	if err = json.Unmarshal(cz.Pay, &reqPay); err != nil {
 		return "", err
 	}
-	if challengeExpected != "" && reqPay.Challenge != challengeExpected {
+	if challengeExpected != "" && reqFields.Challenge != challengeExpected {
 		return "", ErrInvalidChallenge
 	}
-	return string(cz.Parsed.Tmb), nil // Use tmb as userID; customize.
+	return cz.Parsed.Tmb.String(), nil // Use b64ut tmb as userID; customize.
 }
 
 // IssueBearerToken signs a bearer Coz.
@@ -133,6 +154,8 @@ func IssueBearerToken(serverKey *coz.Key, userID string, claims map[string]any) 
 		UserID: userID,
 		Claims: claims,
 	}
+	// SignPay signs only coz.Pay, so promote the custom fields into pay via Struct.
+	pay.Struct = bearerTokenFields{userID, claims}
 	return serverKey.SignPay(&pay.Pay)
 }
 
@@ -153,10 +176,13 @@ func VerifyBearerToken(cz *coz.Coz, serverKey *coz.Key, timeWindow int64) (userI
 		return "", nil, ErrInvalidTimestamp
 	}
 	var bearerPay BearerTokenPay
+	// Pay.UnmarshalJSON only fills custom fields into a preset Struct.
+	bearerFields := new(bearerTokenFields)
+	bearerPay.Struct = bearerFields
 	if err = json.Unmarshal(cz.Pay, &bearerPay); err != nil {
 		return "", nil, err
 	}
-	return bearerPay.UserID, bearerPay.Claims, nil
+	return bearerFields.UserID, bearerFields.Claims, nil
 }
 
 func validateTimestamp(now, window int64) bool {
@@ -181,6 +207,8 @@ func GenerateChallenge(serverKey *coz.Key, typ string) (*coz.Coz, error) {
 		},
 		Nonce: nonce,
 	}
+	// SignPay signs only coz.Pay, so promote the custom fields into pay via Struct.
+	pay.Struct = challengeFields{nonce}
 	return serverKey.SignPay(&pay.Pay)
 }
 

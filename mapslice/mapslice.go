@@ -1,4 +1,4 @@
-// Mapslice was deprecated in favor of orderedmap which is now in Go Coz.
+// Mapslice was deprecated in favor of orderedmap (github.com/cyphrme/orderedmap).
 package mapslice
 
 import (
@@ -32,7 +32,7 @@ import (
 // https://github.com/ake-persson/mapslice-json/pull/1.
 // https://github.com/ake-persson/mapslice-json/pull/3
 //
-// MapSlice is not safe for concurrent use.  See https://github.com/Cyphrme/Coze/issues/10#issuecomment-1498196356
+// MapSlice is not safe for concurrent use.  See https://github.com/Cyphrme/Coz/issues/10#issuecomment-1498196356
 type MapSlice []MapItem
 
 // Implements "sort.Interface"
