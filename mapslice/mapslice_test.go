@@ -58,7 +58,7 @@ func TestMapSlice_Marshal_chan(t *testing.T) {
 		MapItem{Key: "abc", Value: make(chan int)},
 	}
 
-	e := "json: error calling MarshalJSON for type mapslice.MapSlice: json: unsupported type: chan int"
+	e := "json: error calling MarshalJSON for type *mapslice.MapSlice: json: unsupported type: chan int"
 	_, err := json.Marshal(ms)
 	if err != nil && e != err.Error() {
 		t.Fatalf("expected: %s\ngot: %v", e, err)
