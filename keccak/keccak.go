@@ -6,6 +6,8 @@
 package keccak
 
 import (
+	"hash"
+
 	"github.com/cyphrme/coz"
 	"golang.org/x/crypto/sha3"
 )
@@ -19,7 +21,7 @@ const (
 	KeccakFam coz.FamAlg = "Keccak"
 )
 
-// keccakAlg implements [coz.HshAlgImpl] for Keccak-256.
+// keccakAlg implements [coz.HshAlgImpl] and [coz.StreamHasher] for Keccak-256.
 type keccakAlg struct{}
 
 // Params implements [coz.HshAlgImpl].
@@ -28,6 +30,9 @@ func (keccakAlg) Params() coz.Params {
 		Name: string(Keccak256), Genus: Keccak, Family: KeccakFam, HashSize: 32,
 	}
 }
+
+// NewStreamHash implements [coz.StreamHasher].
+func (keccakAlg) NewStreamHash() hash.Hash { return sha3.NewLegacyKeccak256() }
 
 // Hash implements [coz.HshAlgImpl].
 func (keccakAlg) Hash(msg []byte) (coz.B64, error) {

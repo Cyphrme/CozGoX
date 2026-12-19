@@ -22,7 +22,8 @@ const (
 // BLAKE2 is the genus of the BLAKE2 hash algs, in the BLAKE family.
 const BLAKE2 coz.GenAlg = "BLAKE2"
 
-// blake2Alg implements [coz.HshAlgImpl] for a BLAKE2 hash `alg`.
+// blake2Alg implements [coz.HshAlgImpl] and [coz.StreamHasher] for a BLAKE2
+// hash `alg`.
 type blake2Alg struct {
 	params  coz.Params
 	newHash func() hash.Hash
@@ -30,6 +31,9 @@ type blake2Alg struct {
 
 // Params implements [coz.HshAlgImpl].
 func (b blake2Alg) Params() coz.Params { return b.params }
+
+// NewStreamHash implements [coz.StreamHasher].
+func (b blake2Alg) NewStreamHash() hash.Hash { return b.newHash() }
 
 // Hash implements [coz.HshAlgImpl].
 func (b blake2Alg) Hash(msg []byte) (coz.B64, error) {
