@@ -168,13 +168,14 @@ func TestRevokedKey(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Revoke the key
-	_, err = clientKey.Revoke()
+	// A revoked key cannot sign, so sign the request first, then revoke.
+	reqCoz, err := GenerateLoginRequest(clientKey, "cyphr.me/user/login/request/create", "", false)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	reqCoz, err := GenerateLoginRequest(clientKey, "cyphr.me/user/login/request/create", "", false)
+	// Revoke the key
+	_, err = clientKey.Revoke()
 	if err != nil {
 		t.Fatal(err)
 	}
