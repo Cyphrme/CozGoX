@@ -1,6 +1,7 @@
 package ripemd160
 
 import (
+	"bytes"
 	"encoding/hex"
 	"testing"
 
@@ -26,5 +27,32 @@ func TestVectors(t *testing.T) {
 	}
 	if got := coz.ParseHashAlg("RIPEMD-160"); got != RIPEMD160 {
 		t.Errorf("ParseHashAlg(RIPEMD-160) = %s", got)
+	}
+}
+
+// TestStreamHash checks that [coz.HshAlg.NewStreamHash] streams the same
+// digest as [coz.Hash] for each registered alg.
+func TestStreamHash(t *testing.T) {
+	msg := []byte("The quick brown fox jumps over the lazy dog")
+	for _, alg := range []coz.HshAlg{RIPEMD160} {
+		h := alg.NewStreamHash()
+		if h == nil {
+			t.Fatalf("%s.NewStreamHash() = nil", alg)
+		}
+		h.Write(msg[:10])
+		h.Write(msg[10:])
+		want, err := coz.Hash(alg, msg)
+		got := h.Sum(nil)
+		if err != nil || !bytes.Equal(got, want) || !bytes.Equal(h.Sum(nil), want) {
+			t.Errorf("%s.NewStreamHash() = %x, want %x (%v)", alg, got, want, err)
+		}
+		if h.Size() != alg.Size() {
+			t.Errorf("%s.NewStreamHash().Size() = %d, want %d", alg, h.Size(), alg.Size())
+		}
+		h.Reset()
+		h.Write(msg)
+		if !bytes.Equal(h.Sum(nil), want) {
+			t.Errorf("%s.NewStreamHash() after Reset = %x, want %x", alg, h.Sum(nil), want)
+		}
 	}
 }

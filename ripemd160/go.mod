@@ -3,7 +3,7 @@ module github.com/cyphrme/cozgox/ripemd160
 go 1.27.3
 
 require (
-	github.com/cyphrme/coz v1.0.3-rc.2.0.20261219040451-9473a88e092e
+	github.com/cyphrme/coz v1.0.3-rc.2.0.20261219071110-bdb2e23c4b0e
 	golang.org/x/crypto v0.54.0
 )
 

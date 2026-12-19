@@ -5,6 +5,8 @@
 package ripemd160
 
 import (
+	"hash"
+
 	"github.com/cyphrme/coz"
 	"golang.org/x/crypto/ripemd160"
 )
@@ -18,7 +20,8 @@ const (
 	RIPEMDFam coz.FamAlg = "RIPEMD"
 )
 
-// ripemd160Alg implements [coz.HshAlgImpl] for RIPEMD-160.
+// ripemd160Alg implements [coz.HshAlgImpl] and [coz.StreamHasher] for
+// RIPEMD-160.
 type ripemd160Alg struct{}
 
 // Params implements [coz.HshAlgImpl].
@@ -27,6 +30,9 @@ func (ripemd160Alg) Params() coz.Params {
 		Name: string(RIPEMD160), Genus: RIPEMD, Family: RIPEMDFam, HashSize: 20,
 	}
 }
+
+// NewStreamHash implements [coz.StreamHasher].
+func (ripemd160Alg) NewStreamHash() hash.Hash { return ripemd160.New() }
 
 // Hash implements [coz.HshAlgImpl].
 func (ripemd160Alg) Hash(msg []byte) (coz.B64, error) {
