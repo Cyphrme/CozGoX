@@ -3,7 +3,7 @@ module github.com/cyphrme/cozgox/blake2
 go 1.27.3
 
 require (
-	github.com/cyphrme/coz v1.0.3-rc.2.0.20261219071110-bdb2e23c4b0e
+	github.com/cyphrme/coz v1.0.3-rc.2.0.20261222024103-3c6c9c6b1d4e
 	golang.org/x/crypto v0.54.0
 )
 

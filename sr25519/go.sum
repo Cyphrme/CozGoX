@@ -6,8 +6,8 @@ github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQ
 github.com/cloudflare/circl v1.6.5/go.mod h1:h5LNyxAc5nTue9DS5jT+48en2PSDYt3zdGnz5OstK6c=
 github.com/cosmos/go-bip39 v1.0.0 h1:pcomnQdrdH22njcAatO0yWojsUnCO3y2tNoV1cb6hHY=
 github.com/cosmos/go-bip39 v1.0.0/go.mod h1:RNJv0H/pOIVgxw6KS7QeX2a0Uo0aKUlfhZ4xuwvCdJw=
-github.com/cyphrme/coz v1.0.3-rc.2.0.20261219040451-9473a88e092e h1:oOGjVV8dhMUB5Ycjz4etsldnFzo2vhvZRysLunyHE80=
-github.com/cyphrme/coz v1.0.3-rc.2.0.20261219040451-9473a88e092e/go.mod h1:psR781szHlWQUgZ5cVMSID8R0ImtwVIOiiQIIHpWty4=
+github.com/cyphrme/coz v1.0.3-rc.2.0.20261222024103-3c6c9c6b1d4e h1:yPXj1XvrJBT6pcHdFzY0lV0OQ1O/ot470cDjs8om82A=
+github.com/cyphrme/coz v1.0.3-rc.2.0.20261222024103-3c6c9c6b1d4e/go.mod h1:zNFtzLkMO94Rdmr4bTmQpG2okcy/yFjN/Ptsevr4ftU=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=

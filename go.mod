@@ -3,7 +3,7 @@ module github.com/cyphrme/cozgox
 go 1.27.3
 
 require (
-	github.com/cyphrme/coz v1.0.3-rc.2.0.20261219040451-9473a88e092e
+	github.com/cyphrme/coz v1.0.3-rc.2.0.20261222024103-3c6c9c6b1d4e
 	github.com/cyphrme/orderedmap v0.0.0-20230713221058-bfbbbe4c3756
 	golang.org/x/exp v0.0.0-20230321023759-10a507213a29
 )

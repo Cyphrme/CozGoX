@@ -2,7 +2,7 @@ module github.com/cyphrme/cozgox/login
 
 go 1.27.3
 
-require github.com/cyphrme/coz v1.0.3-rc.2.0.20261219040451-9473a88e092e
+require github.com/cyphrme/coz v1.0.3-rc.2.0.20261222024103-3c6c9c6b1d4e
 
 require (
 	filippo.io/edwards25519 v1.1.1 // indirect
