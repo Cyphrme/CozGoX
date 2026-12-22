@@ -2,7 +2,7 @@ module github.com/cyphrme/cozgox/hmac
 
 go 1.27.3
 
-require github.com/cyphrme/coz v1.0.3-rc.2.0.20261220103359-b497d6b2ad0a
+require github.com/cyphrme/coz v1.0.3-rc.2.0.20261222024103-3c6c9c6b1d4e
 
 require (
 	filippo.io/edwards25519 v1.1.1 // indirect
